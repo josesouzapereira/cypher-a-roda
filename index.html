@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CYPHER® — A roda</title>
+<meta name="claude:search" content="Site conceitual da CYPHER, agência de booking e shows de rap, construído como uma roda de hip-hop em forma de toca-discos. Você baixa a agulha, o vinil acelera e cada artista, frente e evento vira uma faixa em volta do disco; gire com rolagem ou arrastando e cada artista toca sua própria batida sintetizada, com scratch entre as faixas. Visual escuro em roxo elétrico com verde ácido, retratos em retícula que viram foto.">
+<meta name="description" content="CYPHER® — agência independente de booking, produção de shows e festivais de rap, trap e cultura urbana. The culture moves us.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--p:#9D00FF;--g:#00FF53;--l:#DA9EFF;--d:#3C0061;--bg:#07000c;--ink:#f4ecff;--mut:#b39fc6;--e:cubic-bezier(.75,0,.15,1);--f:"Archivo",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace;--R:300px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f);overflow:hidden;touch-action:none;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0;font-weight:900;line-height:.86;font-variation-settings:"wdth" 62;text-transform:uppercase}
+p{margin:0}::selection{background:var(--g);color:#000}:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+.mono{font-family:var(--m);font-size:13px;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:1.5px solid var(--ink);background:none;font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.04em;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.btn:hover{background:var(--ink);color:#000}.btn.g{background:var(--g);border-color:var(--g);color:#000}.btn.g:hover{background:var(--ink);border-color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.skip{position:fixed;left:16px;top:-60px;z-index:95;background:var(--g);color:#000;padding:12px 16px;font-weight:800;transition:top .2s}.skip:focus{top:12px}
+#src{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#src.show{position:fixed;inset:0;width:auto;height:auto;clip-path:none;white-space:normal;z-index:90;overflow:auto;touch-action:pan-y;background:var(--bg);padding:72px clamp(16px,5vw,64px) 64px;user-select:text;-webkit-user-select:text}
+#src.show article{max-width:760px;margin:0 auto;padding:40px 0;border-top:1px solid #ffffff22}
+#src.show h1{max-width:760px;margin:0 auto 24px;font-size:clamp(48px,9vw,96px)}
+#src.show h2{font-size:clamp(44px,8vw,80px);margin-bottom:16px}
+#src.show .a{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+#src.show .b p{margin-bottom:10px}
+#srcx{display:none}#src.show #srcx{display:inline-flex;position:fixed;top:14px;right:16px}
+</style>
+<a class="skip" href="#" id="skip">Ver versão em texto</a>
+
+<!-- Conteúdo da roda: fonte única, lida por buscadores e leitores de tela -->
+<main id="src" aria-label="CYPHER, versão em texto">
+<button class="btn" id="srcx">Voltar para a roda</button>
+<h1>CYPHER® — Artist booking · Live events · Culture</h1>
+
+<article data-id="cypher" data-l="Cypher" data-g="Início" data-cv="star">
+  <h2>CYPHER®</h2>
+  <div class="b"><p class="big">The culture moves us.</p><p>Agência independente de booking, produção de shows e festivais de rap, trap e cultura urbana. Isto aqui é uma roda: gire, e cada voz tem a sua vez no mic.</p></div>
+  <p class="x mono demo hm">Roster, agenda e imagens são fictícios, para demonstração.</p>
+  <div class="a"><button class="btn g" data-go="manifesto">Entrar na roda</button><button class="btn" data-go="@booking">Booking</button></div>
+</article>
+<article data-id="manifesto" data-l="Manifesto" data-g="Manifesto" data-cv="“" data-cvc="pu">
+  <h2>A roda</h2>
+  <div class="b"><p class="big">Cypher é a roda.</p><p>Onde MC, DJ e dançarino dividem talento, improviso e presença. A gente transformou esse princípio em agência: aproxima artistas, cria oportunidade e produz experiência. A cultura não é cenário. É força ativa.</p></div>
+</article>
+<article data-id="frente-artists" data-l="Artists" data-g="Frente" data-cv="A">
+  <h2>Cypher Artists</h2>
+  <div class="b"><p>Booking, representação, negociação e desenvolvimento de carreira de artistas. Seis nomes, seis cidades, uma estrutura comercial que respeita os códigos da cena.</p></div>
+  <div class="a"><button class="btn g" data-go="nyra">Ver o roster</button></div>
+</article>
+<article data-id="frente-live" data-l="Live" data-g="Frente" data-cv="L">
+  <h2>Cypher Live</h2>
+  <div class="b"><p>Produção executiva e operacional de shows, turnês e apresentações. Da passagem de som ao último bis.</p></div>
+  <div class="a"><button class="btn g" data-go="agenda">Ver agenda</button></div>
+</article>
+<article data-id="frente-fest" data-l="Fest" data-g="Frente" data-cv="F">
+  <h2>Cypher Fest</h2>
+  <div class="b"><p>Festivais e eventos proprietários, com curadoria e identidade próprias.</p></div>
+  <div class="a"><button class="btn g" data-go="fest-2027">Cypher Fest 2027</button></div>
+</article>
+<article data-id="frente-culture" data-l="Culture" data-g="Frente" data-cv="C">
+  <h2>Cypher Culture</h2>
+  <div class="b"><p>Projetos especiais, ativações de marca e colaborações culturais que não caricaturam a cultura.</p></div>
+  <div class="a"><button class="btn g" data-go="@marcas">Falar com a gente</button></div>
+</article>
+<article data-id="nyra" data-l="NYRA" data-g="Roster" data-cv="img" data-trk="nyra" data-seed="7" data-pose="1" data-rim="1" data-lx=".7">
+  <h2>NYRA</h2>
+  <div class="b"><p class="big">Rap · São Paulo</p><p>Rimas de concreto e voz grave, sem pressa. Escreve sobre a cidade que não dorme e sobre quem segura ela de pé.</p><dl class="dl hm"><dt>Formato</dt><dd>Show solo + DJ · 60 min</dd><dt>Coord.</dt><dd>−23.5505 / −46.6333</dd></dl></div>
+  <div class="a"><button class="btn g" data-go="@booking:NYRA">Pedir booking</button></div>
+</article>
+<article data-id="kazu-47" data-l="KAZU 47" data-g="Roster" data-cv="img" data-trk="kazu" data-seed="21" data-pose="-1" data-rim="0" data-lx="-.6">
+  <h2>KAZU 47</h2>
+  <div class="b"><p class="big">Trap · Rio de Janeiro</p><p>Melodia arrastada, 808 no talo e um carisma que trava a pista. Faixas pensadas pro palco antes do estúdio.</p><dl class="dl hm"><dt>Formato</dt><dd>Show com banda reduzida · 50 min</dd><dt>Coord.</dt><dd>−22.9068 / −43.1729</dd></dl></div>
+  <div class="a"><button class="btn g" data-go="@booking:KAZU 47">Pedir booking</button></div>
+</article>
+<article data-id="vanda" data-l="VANDA" data-g="Roster" data-cv="img" data-trk="vanda" data-seed="42" data-pose="0" data-rim="1" data-cap="1" data-lx=".5">
+  <h2>VANDA</h2>
+  <div class="b"><p class="big">Rap · Salvador</p><p>Vem da batalha de rima e nunca saiu dela. Improviso afiado, presença de palco e plateia na mão.</p><dl class="dl hm"><dt>Formato</dt><dd>Show solo · 45 min</dd><dt>Coord.</dt><dd>−12.9777 / −38.5016</dd></dl></div>
+  <div class="a"><button class="btn g" data-go="@booking:VANDA">Pedir booking</button></div>
+</article>
+<article data-id="trama" data-l="TRAMA" data-g="Roster" data-cv="img" data-trk="trama" data-seed="5" data-pose="0" data-rim="0" data-cap="1" data-lx="-.4">
+  <h2>TRAMA</h2>
+  <div class="b"><p class="big">DJ · Recife</p><p>DJ e produtor. Sets que costuram boom bap, brega funk e trap num mesmo fôlego, do aquecimento ao fechamento.</p><dl class="dl hm"><dt>Formato</dt><dd>DJ set · 90 a 180 min</dd><dt>Coord.</dt><dd>−8.0476 / −34.8770</dd></dl></div>
+  <div class="a"><button class="btn g" data-go="@booking:TRAMA">Pedir booking</button></div>
+</article>
+<article data-id="orbita" data-l="ÓRBITA" data-g="Roster" data-cv="img" data-trk="orbita" data-seed="88" data-pose="1" data-rim="1" data-lx="-.7">
+  <h2>ÓRBITA</h2>
+  <div class="b"><p class="big">Trap · Belo Horizonte</p><p>Trap espacial, refrões que grudam e uma estética de ficção científica feita com pouco e muita ideia.</p><dl class="dl hm"><dt>Formato</dt><dd>Show solo + visuais · 55 min</dd><dt>Coord.</dt><dd>−19.9167 / −43.9345</dd></dl></div>
+  <div class="a"><button class="btn g" data-go="@booking:ÓRBITA">Pedir booking</button></div>
+</article>
+<article data-id="brisa-raw" data-l="BRISA RAW" data-g="Roster" data-cv="img" data-trk="brisa" data-seed="13" data-pose="-1" data-rim="0" data-lx=".6">
+  <h2>BRISA RAW</h2>
+  <div class="b"><p class="big">Rap · Porto Alegre</p><p>Boom bap cru, samples empoeirados e letras que não pedem licença. O sul no mapa do rap nacional.</p><dl class="dl hm"><dt>Formato</dt><dd>Show solo + DJ · 50 min</dd><dt>Coord.</dt><dd>−30.0346 / −51.2177</dd></dl></div>
+  <div class="a"><button class="btn g" data-go="@booking:BRISA RAW">Pedir booking</button></div>
+</article>
+<article data-id="fest-2027" data-l="Fest 27" data-g="Evento" data-cv="Fest<br>27" data-cvc="gr" data-trk="fest">
+  <h2>Cypher Fest 2027</h2>
+  <div class="b"><p class="big">22 + 23 mai · Galpão Norte · SP</p><div class="cd" aria-label="Contagem regressiva"><div><b>--</b><span>dias</span></div><div><b>--</b><span>horas</span></div><div><b>--</b><span>min</span></div><div><b>--</b><span>seg</span></div></div><p class="hm">Line-up: NYRA, KAZU 47, VANDA, TRAMA, ÓRBITA, BRISA RAW. Coord. −23.5130 / −46.6420.</p></div>
+  <div class="a"><button class="btn g" data-go="@marcas">Seja parceiro</button></div>
+</article>
+<article data-id="agenda" data-l="Agenda" data-g="Agenda" data-cv="23<br>Jan" data-cvc="sm">
+  <h2>Agenda</h2>
+  <div class="b"><ul class="ag">
+    <li><b>23 jan</b><span><em>Cypher Live Session #07</em><small>São Paulo · 2027</small></span><span class="tg">Live</span></li>
+    <li><b>13 fev</b><span><em>Turnê Órbita</em><small>Belo Horizonte · 2027</small></span><span class="tg">Live</span></li>
+    <li><b>06 mar</b><span><em>Roda Aberta</em><small>Recife · 2027</small></span><span class="tg">Culture</span></li>
+    <li class="hm2"><b>10 abr</b><span><em>Noite Cypher</em><small>Rio de Janeiro · 2027</small></span><span class="tg">Live</span></li>
+    <li><b>22 mai</b><span><em>Cypher Fest 2027</em><small>São Paulo · 2027</small></span><span class="tg F">Fest</span></li>
+  </ul></div>
+</article>
+<article data-id="sobre" data-l="Sobre" data-g="Agência" data-cv="star">
+  <h2>A agência</h2>
+  <div class="b"><p>Especializada em rap, trap e cultura urbana. Nosso propósito: conectar pessoas e oportunidades por meio da música, valorizando a cena e ampliando seu alcance.</p><div class="trs"><div><b>Autêntica</b><p>Próxima, sem caricatura.</p></div><div><b>Ousada</b><p>Não tenta agradar todo mundo.</p></div><div class="hm"><b>Profissional</b><p>Organização e confiança.</p></div><div class="hm"><b>Conectada</b><p>Ponte entre artistas, público e marcas.</p></div></div></div>
+</article>
+<article data-id="contato" data-l="Contato" data-g="Contato" data-cv="→" data-cvc="pu">
+  <h2>Chega na roda</h2>
+  <div class="b"><p>Três portas de entrada, cada uma com o formulário certo: booking de artistas, produção de shows e projetos com marcas.</p></div>
+  <div class="a"><button class="btn g" data-go="@booking">Booking</button><button class="btn" data-go="@prod">Produção</button><button class="btn" data-go="@marcas">Marcas</button></div>
+</article>
+</main>
+
+<style>
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;background:radial-gradient(circle at 30% 50%,#1d0030,var(--bg) 60%)}
+#grain{position:fixed;inset:-60px;z-index:70;pointer-events:none;opacity:.12;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr .6s steps(3) infinite}
+@keyframes gr{33%{transform:translate(-22px,14px)}66%{transform:translate(18px,-26px)}}
+#cur{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:96;display:none;place-items:center;transition:width .35s var(--e),height .35s var(--e),margin .35s var(--e),background .3s}
+#cur span{font:700 11px var(--m);color:#000;opacity:0;text-transform:uppercase;transition:opacity .2s}
+#cur.big{width:84px;height:84px;margin:-42px 0 0 -42px}#cur.lab{mix-blend-mode:normal;background:var(--g)}#cur.lab span{opacity:1}
+@media (pointer:fine){#cur{display:grid}body,a,button,label{cursor:none}}
+</style>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<style>
+#rig{position:fixed;inset:0;pointer-events:none;will-change:transform}
+#disk{position:absolute;border-radius:50%;pointer-events:auto;will-change:transform}
+.lb{position:absolute;left:50%;top:50%;transform-origin:0 50%;display:flex;align-items:baseline;gap:.35em;padding:.15em 0;border:0;background:none;white-space:nowrap;cursor:pointer;font:900 max(15px,calc(var(--R)*.075))/1 var(--f);font-variation-settings:"wdth" 62;text-transform:uppercase;color:var(--l);transition:color .3s,font-variation-settings .5s var(--e)}
+.lb span{font:600 max(10px,calc(var(--R)*.03))/1 var(--m);color:var(--mut)}
+.lb.f{flex-direction:row-reverse}
+.lb.on{color:var(--ink);font-variation-settings:"wdth" 100}.lb.on span{color:var(--g)}
+.lb:hover{color:var(--ink)}
+#ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:var(--mut);font:600 5.2px var(--m);letter-spacing:.9px;text-transform:uppercase}
+#lab{position:absolute;border-radius:50%;overflow:hidden;background:#0b0013;box-shadow:0 0 0 1px #9D00FF66,0 0 60px #9D00FF55;will-change:transform}
+.lv{position:absolute;inset:0;display:grid;place-items:center;clip-path:circle(0% at 50% 50%);transition:clip-path .8s var(--e);background:#0b0013}
+.lv.in{clip-path:circle(71% at 50% 50%)}
+.lv canvas,.lv img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.lv b{font:900 calc(var(--R)*.27)/.82 var(--f);font-variation-settings:"wdth" 62;text-transform:uppercase;text-align:center;color:var(--ink)}
+.lv.sm b{font-size:calc(var(--R)*.17)}
+.lv.gr{background:var(--g)}.lv.gr b{color:#000}.lv.pu{background:var(--p)}.lv.pu b{color:#000}
+.lv svg{width:52%;fill:var(--g)}
+#mic{position:absolute;height:1px;background:linear-gradient(90deg,var(--g),#00FF5300);transform-origin:0 50%;transition:opacity .6s}
+#mic svg{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;fill:var(--g);filter:drop-shadow(0 0 10px var(--g))}
+#arm{position:absolute;width:0;height:0}
+#arm .pv{position:absolute;width:calc(var(--R)*.16);height:calc(var(--R)*.16);margin:calc(var(--R)*-.08);border-radius:50%;border:1.5px solid var(--l);background:radial-gradient(circle,#2a0045 30%,#12001d 32%)}
+#arm .ab{position:absolute;left:0;top:-1px;height:2px;background:linear-gradient(90deg,var(--l),#DA9EFF88);transform-origin:0 50%;transition:transform 1.3s var(--e)}
+#arm .ab::before{content:"";position:absolute;right:100%;top:-5px;width:calc(var(--R)*.1);height:12px;background:var(--l);border-radius:2px}
+#arm .hd{position:absolute;right:-6px;top:-7px;width:22px;height:16px;border:1.5px solid var(--l);background:#12001d;transform:rotate(-20deg)}
+</style>
+<div id="rig">
+  <div id="disk">
+    <svg id="ring" viewBox="-100 -100 200 200" aria-hidden="true"><defs><path id="rp" d="M0-45A45 45 0 1 1-.01-45"/></defs><text><textPath href="#rp" textLength="280" lengthAdjust="spacing">The culture moves us · Cypher® · Artist booking · Live events ·</textPath></text></svg>
+  </div>
+  <div id="lab" aria-hidden="true"></div>
+  <div id="arm" aria-hidden="true"><i class="pv"></i><div class="ab"><i class="hd"></i></div></div>
+  <div id="mic" aria-hidden="true"><svg viewBox="-16 -16 32 32"><path d="M0-16C2-2 2-2 16 0 2 2 2 2 0 16-2 2-2 2-16 0-2-2-2-2 0-16Z"/></svg></div>
+</div>
+
+<style>
+#stage{position:fixed;display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2.2svh,22px);overflow-y:auto;touch-action:pan-y;scrollbar-width:none;user-select:text;-webkit-user-select:text}
+#stage::-webkit-scrollbar{display:none}
+.ln{animation:lin .8s var(--e) both}
+@keyframes lin{from{opacity:0;transform:translateY(36px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0 0 -20% 0)}}
+#stage.out .ln{animation:lout .2s ease-in both}
+@keyframes lout{to{opacity:0;transform:translateY(-18px)}}
+.sk{text-transform:uppercase}
+.stt{font-size:clamp(54px,min(8.6vw,14svh),150px);line-height:.82}
+.stt span{display:inline-block;font-variation-settings:"wdth" 66,"wght" 880}
+.big{font:900 clamp(24px,min(2.6vw,4.2svh),40px)/1 var(--f);font-variation-settings:"wdth" 66;text-transform:uppercase;color:var(--g);margin-bottom:.5em}
+.sb p:not(.big){font-size:17px;color:#e3d4f3;max-width:46ch}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.dl{display:grid;grid-template-columns:auto 1fr;margin:14px 0 0;max-width:46ch}
+.dl dt,.dl dd{margin:0;padding:9px 0;border-top:1px solid #ffffff22}.dl dt{font:600 12px var(--m);color:var(--mut);padding-right:20px;text-transform:uppercase}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:420px;margin:14px 0;border-top:1.5px solid var(--l);border-bottom:1.5px solid var(--l)}
+.cd div{padding:10px 0 8px 10px;border-left:1.5px solid #ffffff22}.cd div:first-child{border:0;padding-left:0}
+.cd b{display:block;font:900 clamp(30px,4svh,46px)/1 var(--f);font-variation-settings:"wdth" 62;font-variant-numeric:tabular-nums}
+.cd span{font:600 11px var(--m);color:var(--mut)}
+.ag{list-style:none;margin:0;padding:0;max-width:520px}
+.ag li{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:10px 0;border-top:1px solid #ffffff22}
+.ag b{font:900 26px/1 var(--f);font-variation-settings:"wdth" 62;text-transform:uppercase}.ag em{font-style:normal;font-weight:700}.ag small{font:12px var(--m);color:var(--mut);display:block}
+.ag .tg{font:600 11px var(--m);text-transform:uppercase;color:var(--l)}.ag .tg.F{color:#000;background:var(--g);padding:2px 6px}
+.trs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;max-width:520px;margin-top:14px}
+.trs b{display:block;font:900 26px/1 var(--f);font-variation-settings:"wdth" 62;text-transform:uppercase}.trs p{font-size:14px!important;color:var(--mut)!important}
+.demo{font-size:12px;opacity:.75}
+.gate .btn{min-height:56px}
+.gate small{display:block;font:12px var(--m);color:var(--mut);margin-top:4px}
+@media(max-width:899px){#stage .hm,#stage .hm2,#stage .sk{display:none}.ag b{font-size:20px}.ag li{grid-template-columns:62px minmax(0,1fr) auto;padding:7px 0}.big{margin-bottom:.3em}}
+</style>
+<section id="stage" aria-live="polite"></section>
+
+<style>
+#hdr{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;gap:10px;padding:12px clamp(16px,3vw,32px);pointer-events:none}
+#hdr>*{pointer-events:auto}
+.logo{font:900 26px/1 var(--f);font-variation-settings:"wdth" 75;display:flex;min-height:44px;align-items:center;margin-right:auto;background:none;border:0;padding:0;cursor:pointer}
+.logo sup{font-size:11px;color:var(--g);margin:-10px 0 0 2px}
+.pill{display:flex;align-items:center;gap:3px;height:44px;padding:0 16px;border:1.5px solid #ffffff33;border-radius:99px;background:#07000c99;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer;font:700 12px var(--m);text-transform:uppercase}
+.pill:hover{border-color:var(--ink)}
+#snd i{width:3px;height:6px;background:var(--mut);border-radius:2px}
+#snd span{margin-left:8px}#snd[aria-pressed=true]{border-color:var(--g)}#snd[aria-pressed=true] i{background:var(--g)}
+#hud{position:fixed;left:clamp(16px,3vw,32px);bottom:14px;z-index:30;display:flex;align-items:center;gap:14px;pointer-events:none;transition:opacity .6s}
+#hud b{font:900 30px/1 var(--f);font-variation-settings:"wdth" 62;color:var(--ink)}
+#trk{color:var(--g)}
+#nb{position:fixed;right:clamp(16px,3vw,32px);bottom:10px;z-index:30;display:flex;gap:8px;transition:opacity .6s}
+#nb button{width:48px;height:48px;border-radius:50%;border:1.5px solid #ffffff33;background:#07000c99;cursor:pointer;font-size:18px;display:grid;place-items:center}
+#nb button:hover{border-color:var(--g);color:var(--g)}
+.hint{transition:opacity .6s}.hint.off{opacity:0}
+body.gated #hud,body.gated #nb,body.gated #mic{opacity:0}body.gated #stage{bottom:12px!important}
+@media(max-width:600px){#hud .hint,#grp{display:none}#trk{max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mapb{padding:0 12px}}
+</style>
+<header id="hdr">
+  <button class="logo" data-go="cypher" aria-label="CYPHER, voltar ao início">CYPHER<sup>®</sup></button>
+  <button class="pill" id="mapb" aria-expanded="false" aria-controls="mapa">Mapa</button>
+  <button class="pill" id="snd" aria-pressed="false" aria-label="Ligar o som"><i></i><i></i><i></i><i></i><i></i><span>Som</span></button>
+</header>
+<div id="hud" aria-hidden="true"><b id="bar">01</b><span class="mono" id="grp">/ 16</span><span class="mono" id="trk"></span><span class="mono hint" id="hint">Role, arraste o disco ou use ← →</span></div>
+<div id="nb"><button id="pv" aria-label="Voz anterior">↑</button><button id="nx" aria-label="Próxima voz">↓</button></div>
+
+<style>
+#mapa{position:fixed;inset:0;z-index:60;background:var(--d);padding:84px clamp(16px,4vw,48px) 32px;overflow:auto;touch-action:pan-y;clip-path:circle(0% at calc(100% - 140px) 34px);transition:clip-path .8s var(--e);visibility:hidden}
+#mapa.open{clip-path:circle(150% at calc(100% - 140px) 34px);visibility:visible}
+.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:32px;max-width:1240px;margin:0 auto}
+.mg h3{font:600 13px var(--m);color:var(--l);text-transform:uppercase;margin-bottom:12px}
+.mg button{display:flex;gap:10px;align-items:baseline;width:100%;min-height:44px;padding:4px 0;border:0;background:none;cursor:pointer;text-align:left;font:900 clamp(34px,4.5vw,56px)/1 var(--f);font-variation-settings:"wdth" 62;text-transform:uppercase;transition:color .3s,font-variation-settings .5s var(--e)}
+.mg button span{font:600 12px var(--m);color:var(--mut)}
+.mg button:hover,.mg button[aria-current]{color:var(--g);font-variation-settings:"wdth" 95}
+#mapt{position:absolute;top:14px;right:clamp(16px,4vw,48px);display:flex;gap:8px}
+</style>
+<nav id="mapa" aria-label="Mapa da roda"><div id="mapt"><button class="pill" id="maptx">Versão em texto</button><button class="pill" id="mapc">Fechar</button></div><div class="mg" id="mg"></div></nav>
+
+<style>
+#dw{position:fixed;inset:0;z-index:65;display:flex;justify-content:flex-end;visibility:hidden;transition:visibility 0s .7s}
+#dw.open{visibility:visible;transition:none}
+#dw .sh{position:absolute;inset:0;background:#07000ccc;opacity:0;transition:opacity .5s}
+#dw.open .sh{opacity:1}
+#dw .pn{position:relative;width:min(100%,560px);height:100%;overflow:auto;touch-action:pan-y;background:#12001d;border-left:1.5px solid var(--p);padding:28px clamp(18px,4vw,40px) 40px;transform:translateX(100%);transition:transform .7s var(--e);user-select:text;-webkit-user-select:text}
+#dw.open .pn{transform:none}
+#dw h2{font-size:clamp(56px,9vw,96px);margin:20px 0 10px}
+#dw .x{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:0 16px;border:1.5px solid #ffffff44;border-radius:99px;background:none;font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:.05em;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#000;border-color:var(--ink)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px;margin-top:22px}
+form label{display:grid;gap:4px;font:600 12px var(--m);text-transform:uppercase;color:var(--mut)}
+form .fw{grid-column:1/-1}
+input,select,textarea{font:16px var(--f);min-height:46px;padding:8px 0;background:none;border:0;border-bottom:1.5px solid #ffffff44;border-radius:0;color:var(--ink)}
+select option{background:#14001f}textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--g)}
+form .btn{grid-column:1/-1;justify-self:start}
+#ok{grid-column:1/-1;display:none;padding:14px;border:1.5px solid var(--g)}#ok.on{display:block}#ok b{color:var(--g)}
+@media(max-width:480px){form{grid-template-columns:1fr}}
+</style>
+<div id="dw" role="dialog" aria-modal="true" aria-labelledby="dwt"><div class="sh" data-close></div><div class="pn">
+  <div class="x"><div class="tabs" id="dtabs"><button data-k="booking">Booking</button><button data-k="prod">Produção</button><button data-k="marcas">Marcas</button></div><button class="pill" data-close>Fechar</button></div>
+  <h2 id="dwt"></h2><p id="dwx" style="color:var(--mut)"></p><p class="mono" style="margin-top:8px">Formulário demonstrativo: nada é enviado.</p>
+  <form id="cf" novalidate></form>
+</div></div>
+
+<div id="grain" aria-hidden="true"></div>
+<div id="cur" aria-hidden="true"><span></span></div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('(pointer:fine)').matches,root=document.documentElement;
+const TAU=Math.PI*2,mod=(a,n)=>((a%n)+n)%n,pad=n=>String(n).padStart(2,'0'),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const STAR='<svg viewBox="-16 -16 32 32"><path d="M0-16C2-2 2-2 16 0 2 2 2 2 0 16-2 2-2 2-16 0-2-2-2-2 0-16Z"/></svg>';
+const TRN={base:'Boom bap da casa',nyra:'NYRA · boom bap 82',kazu:'KAZU 47 · trap 140',vanda:'VANDA · boom bap 94',trama:'TRAMA · tamborzão 126',orbita:'ÓRBITA · trap 150',brisa:'BRISA RAW · boom bap 86',fest:'Cypher Fest · trap 146'};
+
+/* ---------- read the roda from the semantic HTML ---------- */
+const SL=$$('#src article').map(a=>{const d=a.dataset;return{id:d.id,l:d.l,g:d.g,t:$('h2',a).textContent,cv:d.cv,cvc:d.cvc||'',trk:d.trk||'base',
+  b:$('.b',a).innerHTML,x:$('.x',a)?.outerHTML.replace('class="x','class="ln x')||'',a:$('.a',a)?.innerHTML||'',art:d.cv==='img'?d:null}});
+const N=SL.length,STEP=TAU/N,byId=id=>SL.findIndex(s=>s.id===id);
+
+/* ---------- "photo" portraits (swap with real photos via data-photo) ---------- */
+function rng(s){return()=>(s=(s*16807)%2147483647)/2147483647}
+function photo(d){
+  const W=512,H=512,r=rng(+d.seed),c=document.createElement('canvas');c.width=W;c.height=H;const y=c.getContext('2d'),lx=+d.lx,pose=+d.pose;
+  y.fillStyle='#050008';y.fillRect(0,0,W,H);y.globalCompositeOperation='lighter';
+  for(let i=0;i<3;i++){const bx=W*(.15+r()*.7),bg=y.createLinearGradient(bx,0,W/2,H);bg.addColorStop(0,'rgba(255,255,255,.28)');bg.addColorStop(1,'rgba(255,255,255,0)');y.fillStyle=bg;y.beginPath();y.moveTo(bx-16,0);y.lineTo(bx+16,0);y.lineTo(bx+W*(r()-.5)*.9+110,H);y.lineTo(bx+W*(r()-.5)*.9-110,H);y.fill()}
+  y.globalCompositeOperation='source-over';
+  const cx=W*(.45+r()*.1),hy=H*(.37+r()*.04),hr=W*(.13+r()*.02);
+  const gr=y.createRadialGradient(cx+lx*W*.35,hy-H*.1,6,cx,hy+H*.15,H*.75);gr.addColorStop(0,'#fff');gr.addColorStop(.3,'#bbb');gr.addColorStop(.6,'#444');gr.addColorStop(1,'#0a0a0a');y.fillStyle=gr;
+  y.beginPath();y.ellipse(cx,hy,hr*.84,hr,0,0,TAU);y.fill();
+  if(d.cap){y.beginPath();y.ellipse(cx,hy-hr*.35,hr*.98,hr*.72,0,Math.PI,0);y.fill();y.beginPath();y.ellipse(cx+hr*.55,hy-hr*.3,hr*.9,hr*.18,-.12,0,TAU);y.fill()}
+  y.beginPath();y.moveTo(cx-hr*.38,hy+hr*.7);y.lineTo(cx+hr*.38,hy+hr*.7);y.lineTo(cx+hr*.5,hy+hr*1.5);y.quadraticCurveTo(cx+W*.4,hy+hr*1.65,cx+W*.5,H);y.lineTo(cx-W*.5,H);y.quadraticCurveTo(cx-W*.4,hy+hr*1.65,cx-hr*.5,hy+hr*1.5);y.closePath();y.fill();
+  if(pose){y.save();y.translate(cx+hr*1.3*pose,hy+hr*3.2);y.rotate(-pose*.35);y.beginPath();y.moveTo(-hr*.4,0);y.lineTo(hr*.4,0);y.lineTo(hr*.3,-hr*2.4);y.lineTo(-hr*.3,-hr*2.4);y.fill();y.beginPath();y.arc(0,-hr*2.55,hr*.36,0,TAU);y.fill();y.restore()}
+  const id=y.getImageData(0,0,W,H),p=id.data;for(let i=0;i<p.length;i+=4){const n=(r()-.5)*26;p[i]+=n;p[i+1]+=n;p[i+2]+=n}y.putImageData(id,0,0);
+  const v=y.createRadialGradient(W/2,H/2,W*.3,W/2,H/2,W*.72);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.7)');y.fillStyle=v;y.fillRect(0,0,W,H);
+  return c}
+const PH={};SL.forEach(s=>{if(s.art)PH[s.id]=photo(s.art)});
+
+/* ---------- DOM ---------- */
+const rig=$('#rig'),disk=$('#disk'),lab=$('#lab'),mic=$('#mic'),arm=$('#arm'),ab=$('#arm .ab'),stage=$('#stage'),cu=$('#cur');
+disk.insertAdjacentHTML('beforeend',SL.map((s,i)=>`<button class="lb" data-i="${i}" tabindex="-1" aria-hidden="true"><span>${pad(i+1)}</span>${s.l}</button>`).join(''));
+const LB=$$('.lb'),flip=LB.map(()=>null);
+const groups=[...new Set(SL.map(s=>s.g))];
+$('#mg').innerHTML=groups.map(g=>`<div><h3>${g}</h3>${SL.map((s,i)=>s.g===g?`<button data-i="${i}"><span>${pad(i+1)}</span>${s.l}</button>`:'').join('')}</div>`).join('');
+
+/* ---------- label halftone shader (photo ↔ retícula) ---------- */
+const hc=document.createElement('canvas');let hg=null,HU={},TX={},tA=null,tB=null,wipe=1,rev=0,rimV=0;
+try{hg=hc.getContext('webgl',{antialias:false,premultipliedAlpha:false})}catch(e){}
+if(hg){
+  const FS=`precision mediump float;uniform sampler2D A,B;uniform float W,V,RIM;uniform vec2 RS;
+vec2 tu(vec2 p){return vec2(p.x/RS.x,1.-p.y/RS.y);}
+vec3 smp(vec2 uv,float m){return mix(texture2D(A,uv).rgb,texture2D(B,uv).rgb,m);}
+void main(){vec2 f=gl_FragCoord.xy,uv=tu(f);float rr=length(uv-.5);float m=step(rr,W*.72);
+float cs=RS.x/44.;vec2 g=mat2(.866,.5,-.5,.866)*f/cs;vec2 q=fract(g)-.5;vec2 cc=mat2(.866,-.5,.5,.866)*((floor(g)+.5)*cs);
+vec2 cu=tu(cc);float mc=step(length(cu-.5),W*.72);float lc=dot(smp(cu,mc),vec3(.3,.59,.11));
+float rad=sqrt(lc)*.62;float dt=smoothstep(rad,rad-.08,length(q));
+vec3 ink=mix(vec3(.35,0.,.6),vec3(.62,0.,1.),smoothstep(.18,.4,lc));ink=mix(ink,vec3(.86,.62,1.),smoothstep(.55,.72,lc));ink=mix(ink,vec3(0.,1.,.33),smoothstep(.9,.97,lc)*RIM);
+vec3 ht=mix(vec3(.043,0.,.075),ink,dt);
+float l=dot(smp(uv,m),vec3(.3,.59,.11));vec3 ph=mix(vec3(.03,0.,.06),vec3(.62,0.,1.),smoothstep(.0,.5,l));ph=mix(ph,vec3(.97,.9,1.),smoothstep(.5,1.,l));
+float rv=smoothstep(.0,.12,V*.85-rr);gl_FragColor=vec4(mix(ht,ph,rv),1.);}`;
+  const sh=(t,s)=>{const o=hg.createShader(t);hg.shaderSource(o,s);hg.compileShader(o);return o};
+  const pr=hg.createProgram();hg.attachShader(pr,sh(hg.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));hg.attachShader(pr,sh(hg.FRAGMENT_SHADER,FS));hg.linkProgram(pr);
+  if(!hg.getProgramParameter(pr,hg.LINK_STATUS))hg=null;else{hg.useProgram(pr);hg.bindBuffer(hg.ARRAY_BUFFER,hg.createBuffer());hg.bufferData(hg.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),hg.STATIC_DRAW);
+    const lc=hg.getAttribLocation(pr,'p');hg.enableVertexAttribArray(lc);hg.vertexAttribPointer(lc,2,hg.FLOAT,false,0,0);['A','B','W','V','RIM','RS'].forEach(k=>HU[k]=hg.getUniformLocation(pr,k));
+    hg.uniform1i(HU.A,0);hg.uniform1i(HU.B,1);
+    const mk=src=>{const t=hg.createTexture();hg.bindTexture(hg.TEXTURE_2D,t);hg.texImage2D(hg.TEXTURE_2D,0,hg.RGBA,hg.RGBA,hg.UNSIGNED_BYTE,src);[hg.TEXTURE_WRAP_S,hg.TEXTURE_WRAP_T].forEach(w=>hg.texParameteri(hg.TEXTURE_2D,w,hg.CLAMP_TO_EDGE));hg.texParameteri(hg.TEXTURE_2D,hg.TEXTURE_MIN_FILTER,hg.LINEAR);return t};
+    SL.forEach(s=>{if(!s.art)return;TX[s.id]=mk(PH[s.id]);
+      if(s.art.photo){const im=new Image();im.onload=()=>{hg.bindTexture(hg.TEXTURE_2D,TX[s.id]);hg.texImage2D(hg.TEXTURE_2D,0,hg.RGBA,hg.RGBA,hg.UNSIGNED_BYTE,im)};im.src=s.art.photo}})}}
+function drawLab(){if(!hg||!tB)return;hg.viewport(0,0,hc.width,hc.height);hg.activeTexture(hg.TEXTURE0);hg.bindTexture(hg.TEXTURE_2D,tA||tB);hg.activeTexture(hg.TEXTURE1);hg.bindTexture(hg.TEXTURE_2D,tB);
+  hg.uniform2f(HU.RS,hc.width,hc.height);hg.uniform1f(HU.W,wipe);hg.uniform1f(HU.V,rev);hg.uniform1f(HU.RIM,rimV);hg.drawArrays(hg.TRIANGLES,0,3)}
+
+/* ---------- layout ---------- */
+let W,H,R,C={x:0,y:0},PT,lw=[],armA=0;
+function placeLabel(i,f){const w=lw[i];LB[i].classList.toggle('f',f);LB[i].style.transform=`rotate(${i*STEP}rad) translate(${R*.53+(f?w:0)}px,-50%)${f?' rotate(180deg)':''}`;flip[i]=f}
+function layout(){W=innerWidth;H=innerHeight;PT=W<900||W<H*1.15;
+  if(!PT){R=Math.min(H*.4,W*.26);C.x=W*.035+R;C.y=H*.53}
+  else{R=Math.min(W*.42,H*.24);C.x=W*.21;C.y=70+R*.95}
+  root.style.setProperty('--R',R+'px');rig.style.transformOrigin=`${C.x}px ${C.y}px`;
+  Object.assign(disk.style,{width:2*R+'px',height:2*R+'px',left:C.x-R+'px',top:C.y-R+'px'});
+  const lr=R*.8;Object.assign(lab.style,{width:lr+'px',height:lr+'px',left:C.x-lr/2+'px',top:C.y-lr/2+'px'});
+  const hd=Math.min(devicePixelRatio||1,2);hc.width=hc.height=Math.round(lr*hd);
+  const sx=!PT?C.x+R+W*.06:16;
+  Object.assign(mic.style,{left:C.x+R+'px',top:C.y+'px',width:(!PT?sx-(C.x+R)-12:W-(C.x+R))+'px'});
+  const P={x:C.x+R*1.13,y:C.y-R*.92},S={x:C.x+R*.98,y:C.y};armA=Math.atan2(S.y-P.y,S.x-P.x);
+  Object.assign(arm.style,{left:P.x+'px',top:P.y+'px'});ab.style.width=Math.hypot(S.x-P.x,S.y-P.y)+'px';setArm(armOn);
+  Object.assign(stage.style,!PT?{left:sx+'px',right:W*.04+'px',top:'76px',bottom:'76px'}:{left:'16px',right:'16px',top:C.y+R+14+'px',bottom:'70px'});
+  stage.style.justifyContent=PT?'flex-start':'center';
+  LB.forEach(l=>l.style.transform='none');lw=LB.map(l=>l.offsetWidth);flip.fill(null);
+  size()}
+let armOn=false;function setArm(on){armOn=on;ab.style.transform=`rotate(${armA-(on?0:.15)}rad) scale(${on?1:1.04})`;ab.style.filter=on?'':'drop-shadow(6px 10px 6px #000)'}
+
+/* ---------- stage ---------- */
+let idx=0,rot=0,vel=0,act=-1,tok=0,rt,tsp=[],phase='gate',labArt=false;
+const chars=t=>t.split(' ').map(w=>`<i style="white-space:nowrap;font-style:normal">${[...w].map(c=>`<span aria-hidden="true">${c}</span>`).join('')}</i>`).join(' ');
+function decode(sp){if(RM)return;sp.forEach((s,k)=>{const f=s.textContent,G='!<>/\\[]{}=+*?#01Δ§';let n=0;const iv=setInterval(()=>{n++;s.textContent=n>6+k*1.5?f:G[Math.random()*G.length|0];if(n>6+k*1.5)clearInterval(iv)},34)})}
+function labSwap(s){
+  if(s.art&&hg){rimV=+s.art.rim;if(labArt){tA=tB;tB=TX[s.id];wipe=0;return}tA=tB=TX[s.id];wipe=1;labArt=true;const d=document.createElement('div');d.className='lv';d.append(hc);lab.append(d);d.offsetWidth;d.classList.add('in');clean(d);return}
+  labArt=false;const d=document.createElement('div');d.className='lv '+s.cvc;
+  d.innerHTML=s.art?`<img src="${PH[s.id].toDataURL('image/jpeg',.85)}" alt="">`:s.cv==='star'?STAR:`<b>${s.cv}</b>`;lab.append(d);d.offsetWidth;d.classList.add('in');clean(d)}
+function clean(d){setTimeout(()=>[...lab.children].forEach(o=>{if(o!==d&&lab.lastChild!==o)o.remove()}),850)}
+function render(i){const s=SL[i],my=++tok;
+  try{history.replaceState(null,'','#'+s.id)}catch(e){}
+  $('#bar').textContent=pad(i+1);$('#grp').textContent='/ '+N+' · '+s.g;document.title='CYPHER® — '+(i?s.l:'A roda');
+  LB.forEach((l,k)=>l.classList.toggle('on',k===i));$$('#mg button').forEach(b=>b.toggleAttribute('aria-current',+b.dataset.i===i));
+  labSwap(s);setTrack(s.trk);buzz();stage.classList.add('out');clearTimeout(rt);
+  rt=setTimeout(()=>{if(my!==tok)return;stage.classList.remove('out');
+    stage.innerHTML=`<p class="ln sk mono">${pad(i+1)} / ${N} · ${s.g}</p><h2 class="ln stt" aria-label="${s.t}">${chars(s.t)}</h2><div class="ln sb">${s.b}</div>${s.x}${s.a?`<div class="ln acts">${s.a}</div>`:''}`;
+    $$('.ln',stage).forEach((l,k)=>l.style.animationDelay=k*70+'ms');stage.scrollTop=0;
+    tsp=$$('.stt span',stage);tsp.forEach(s=>s.dataset.w=66);decode(tsp);tick();pulse=1},RM?0:190)}
+function setIdx(n){idx=n;const a=mod(n,N);if(a!==act){act=a;render(a)}}
+function go(i){const d0=mod(i-mod(idx,N),N),d=d0>N/2?d0-N:d0;setIdx(idx+d)}
+function step(d){if(phase!=='live')return;touch();setIdx(idx+d)}
+function buzz(){try{if(phase==='live'&&navigator.vibrate)navigator.vibrate(drag?6:10)}catch(e){}}
+
+/* ---------- gate: baixar a agulha ---------- */
+function gate(){document.body.classList.add('gated');stage.innerHTML=`<div class="gate" style="display:grid;gap:22px"><p class="ln mono hm">CYPHER® · Artist booking · Live events · Culture</p><h2 class="ln stt">${chars('Baixe a agulha')}</h2><p class="ln" style="font-size:17px;color:#e3d4f3;max-width:42ch">Isto é uma roda. Cada artista, frente e evento é uma faixa no disco, e cada artista tem a sua batida.</p><div class="ln acts"><button class="btn g" data-drop="1">Tocar com som</button><button class="btn" data-drop="0">Entrar sem som</button></div><p class="ln mono demo">Roster, agenda e imagens são fictícios, para demonstração.</p></div>`;
+  $$('.ln',stage).forEach((l,k)=>l.style.animationDelay=200+k*90+'ms');tsp=$$('.stt span',stage);tsp.forEach(s=>s.dataset.w=66)}
+let spinV=0,spinT=0;
+async function drop(withSound){if(phase!=='gate')return;phase='drop';
+  if(withSound)await startAudio(true);
+  setArm(true);stage.classList.add('out');
+  setTimeout(()=>{if(ac&&aOn)thump();phase='spin';spinT=performance.now();spinV=.004},RM?0:1150)}
+function land(){phase='live';document.body.classList.remove('gated');stage.classList.remove('out');
+  const k=Math.ceil((-rot/STEP+3-idx)/N);idx=idx+N*Math.max(0,k);vel=-spinV;act=-1;setIdx(idx);if(aOn)beat(true);touch();lastI-=3000}
+
+/* ---------- interaction ---------- */
+let lastI=performance.now(),drag=null,moved=0,px=-1e4,py=-1e4,Z=1,tx=0,ty=0;
+function touch(){lastI=performance.now()}
+const blocked=()=>$('#mapa').classList.contains('open')||$('#dw').classList.contains('open')||$('#src').classList.contains('show');
+let acc=0,lock=0;
+addEventListener('wheel',e=>{if(blocked())return;const st=e.target.closest('#stage');
+  if(st&&st.scrollHeight>st.clientHeight+2){const t=st.scrollTop<=0,b=st.scrollTop+st.clientHeight>=st.scrollHeight-2;if(!(e.deltaY<0&&t||e.deltaY>0&&b))return}
+  e.preventDefault();if(phase!=='live')return;const now=performance.now();if(now<lock){acc=0;return}acc+=e.deltaY+e.deltaX;if(Math.abs(acc)>36){step(Math.sign(acc));acc=0;lock=now+420;$('#hint').classList.add('off')}},{passive:false});
+addEventListener('pointerdown',e=>{if(blocked()||e.button>0||phase!=='live')return;if(e.target.closest('button:not(.lb),a,input,select,textarea,label'))return;
+  const dx=e.clientX-C.x,dy=e.clientY-C.y,on=Math.hypot(dx,dy)<R*1.08;
+  if(e.target.closest('#stage')&&stage.scrollHeight>stage.clientHeight+2)return;
+  drag={x:e.clientX,y:e.clientY,a:Math.atan2(dy,dx),disk:on};moved=0;if(on)vel=0;touch()});
+addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;
+  if(FINE){const on=Math.hypot(px-C.x,py-C.y)<R&&!blocked()&&!e.target.closest('#hdr,#nb')&&phase==='live';cu.classList.toggle('lab',on);if(on){cu.classList.add('big');$('span',cu).textContent=drag?'':Math.hypot(px-C.x,py-C.y)<R*.4?'Foto':'Gire'}}
+  if(!drag)return;moved=Math.max(moved,Math.hypot(e.clientX-drag.x,e.clientY-drag.y));
+  if(drag.disk){const a=Math.atan2(e.clientY-C.y,e.clientX-C.x);let da=a-drag.a;if(da>Math.PI)da-=TAU;if(da<-Math.PI)da+=TAU;rot+=da;vel=vel*.5+da*.5;drag.a=a;setIdx(Math.round(-rot/STEP));$('#hint').classList.add('off')}},{passive:true});
+addEventListener('pointerup',e=>{if(!drag)return;
+  if(drag.disk){if(moved>6)setIdx(Math.round(-(rot+vel*9)/STEP))}
+  else{const dy=e.clientY-drag.y,dx=e.clientX-drag.x;if(Math.abs(dy)>44&&Math.abs(dy)>Math.abs(dx))step(dy<0?1:-1);else if(Math.abs(dx)>60)step(dx<0?1:-1)}
+  drag=null});
+addEventListener('pointercancel',()=>drag=null);
+disk.addEventListener('click',e=>{const b=e.target.closest('.lb');if(b&&moved<7&&phase==='live'){touch();go(+b.dataset.i)}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeMap();closeDw();closeSrc();return}if(blocked()||e.target.closest('input,select,textarea'))return;
+  if(['ArrowDown','ArrowRight','PageDown'].includes(e.key)){e.preventDefault();step(1)}else if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();step(-1)}else if(e.key==='Home'&&phase==='live'){touch();go(0)}});
+$('#pv').onclick=()=>step(-1);$('#nx').onclick=()=>step(1);
+document.addEventListener('pointerover',e=>{if(!FINE)return;const t=e.target.closest('a,button,input,select,textarea');if(Math.hypot(px-C.x,py-C.y)<R&&phase==='live')return;cu.classList.toggle('big',!!t);if(!t){cu.classList.remove('lab');$('span',cu).textContent=''}});
+document.addEventListener('click',e=>{const dr=e.target.closest('[data-drop]');if(dr){drop(dr.dataset.drop==='1');return}
+  const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;touch();closeSrc();
+  if(phase!=='live'){const i=byId(g);if(i>=0)idx=i;drop(false);return}
+  if(g[0]==='@'){const[k,art]=g.slice(1).split(':');openDw(k,art)}else go(byId(g))});
+
+/* ---------- map + text version ---------- */
+const mapa=$('#mapa'),mapb=$('#mapb'),src=$('#src');
+function closeMap(){mapa.classList.remove('open');mapb.setAttribute('aria-expanded','false')}
+mapb.onclick=()=>{mapa.classList.add('open');mapb.setAttribute('aria-expanded','true');setTimeout(()=>$('#mg button[aria-current]')?.focus(),300)};
+$('#mapc').onclick=closeMap;
+$('#mg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;closeMap();touch();const i=+b.dataset.i;if(phase!=='live'){idx=i;drop(false)}else setTimeout(()=>go(i),250)});
+const srcTab=v=>$$('button',src).forEach(b=>b.tabIndex=v);srcTab(-1);
+function openSrc(){closeMap();srcTab(0);src.classList.add('show');src.scrollTop=0;$('#srcx').focus()}
+function closeSrc(){src.classList.remove('show');srcTab(-1)}
+$('#skip').onclick=e=>{e.preventDefault();openSrc()};$('#maptx').onclick=openSrc;$('#srcx').onclick=closeSrc;
+
+/* ---------- drawer + forms ---------- */
+const ARTN=SL.filter(s=>s.art).map(s=>s.l);
+const FM={
+booking:{t:'Booking',x:'Quer um nome do roster no seu palco? Conte data, cidade e formato.',f:[['Nome','text',1],['E-mail','email',1],['Artista','sel:'+ARTN.join('|')],['Cidade do evento','text'],['Data','date'],['Capacidade','sel:Até 500|500 a 2.000|2.000 a 10.000|Mais de 10.000'],['Conte sobre o evento','area']]},
+prod:{t:'Produção',x:'Shows, turnês e apresentações: produção executiva e operacional do começo ao fim.',f:[['Nome','text',1],['E-mail','email',1],['Empresa ou coletivo','text'],['Tipo','sel:Show|Turnê|Festival|Outro'],['Cidade','text'],['Período','text'],['O que você precisa','area']]},
+marcas:{t:'Marcas',x:'Ativações, collabs e projetos especiais que respeitam os códigos da cultura.',f:[['Nome','text',1],['E-mail','email',1],['Marca','text',1],['Cargo','text'],['Interesse','sel:Ativação em evento|Patrocínio Cypher Fest|Conteúdo com artistas|Projeto especial'],['Orçamento','sel:A definir|Até R$ 50 mil|R$ 50 a 200 mil|Acima de R$ 200 mil'],['Briefing','area']]}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const dw=$('#dw'),cf=$('#cf');
+function form(k,art){const F=FM[k];$('#dwt').textContent=F.t;$('#dwx').textContent=F.x;$$('#dtabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+  cf.innerHTML=F.f.map((f,i)=>{const id='f'+k+i,rq=f[2]?' required':'',lb=f[0]+(f[2]?' *':'');
+    if(f[1]==='area')return`<label class="fw" for="${id}">${lb}<textarea id="${id}"${rq}></textarea></label>`;
+    if(f[1].startsWith('sel:'))return`<label for="${id}">${lb}<select id="${id}">${f[1].slice(4).split('|').map(o=>`<option${o===art?' selected':''}>${o}</option>`).join('')}</select></label>`;
+    return`<label for="${id}">${lb}<input id="${id}" type="${f[1]}"${rq} autocomplete="${f[1]==='email'?'email':i===0?'name':'off'}"></label>`}).join('')+'<button class="btn g" type="submit">Montar pedido</button><div id="ok" role="status"></div>';
+  cf.dataset.k=k}
+function openDw(k,art){form(k,art);dw.classList.add('open');setTimeout(()=>cf.querySelector('input')?.focus({preventScroll:true}),450)}
+function closeDw(){dw.classList.remove('open')}
+dw.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeDw();const t=e.target.closest('#dtabs button');if(t)form(t.dataset.k)});
+cf.addEventListener('submit',e=>{e.preventDefault();const ok=$('#ok'),bad=[...cf.elements].find(x=>x.required&&!x.checkValidity());
+  if(bad){bad.focus();ok.className='on';ok.innerHTML='<b>Faltou algo.</b> Preencha os campos com * e um e-mail válido.';return}
+  ok.className='on';ok.innerHTML=`<b>Pedido montado, ${esc(cf.elements[0].value.trim().split(' ')[0])}.</b> ${esc(FM[cf.dataset.k].t)} · este site é uma demonstração, então nada foi enviado.`;pulse=1});
+
+/* ---------- countdown ---------- */
+const FEST=new Date(2027,4,22,16,0,0);
+function tick(){const b=$$('.cd b');if(!b.length)return;const s=Math.max(0,(FEST-new Date())/1000|0),v=[s/86400|0,(s%86400)/3600|0,(s%3600)/60|0,s%60];b.forEach((x,i)=>x.textContent=pad(v[i%4]))}
+setInterval(tick,1000);tick();
+
+/* ---------- audio engine: uma faixa por voz ---------- */
+const N2F=n=>440*2**((n-69)/12);
+const TR={
+base:{bpm:88,sw:.16,k:[0,7,10],s:[4,12],h:s=>s%2?.08:.16,ch:[[48,51,55,58],[44,48,51,55],[46,50,53,57],[43,47,50,53]],lp:9000,cr:.15,pass:2},
+nyra:{bpm:82,sw:.2,k:[0,3,7,10],s:[4,12],h:s=>s%2?.07:.14,ch:[[45,48,52,55],[41,45,48,52],[43,47,50,53],[40,43,47,50]],bs:{0:0,7:0,10:3},lp:5200,cr:.5,pass:2},
+kazu:{bpm:140,sw:0,trap:1,k:[0,10],s:[8],h:s=>s%4?.08:.15,roll:(s,b)=>s===14||(b%2&&s===6),ch:[[49,52,56,59],[45,49,52,56]],arp:3,pf:1400,lp:14000,cr:0,pass:4},
+vanda:{bpm:94,sw:.12,k:[0,6,9,14],s:[4,12],sv:.8,h:s=>s%2?0:.17,ch:[[50,53,57,60],[46,50,53,57]],bs:{0:0,6:0,9:5,14:7},lp:9000,cr:.2,pass:2},
+trama:{bpm:126,sw:0,k:[0,4,8,12],c:[4,12],p:[0,3,6,8,11,14],h:s=>s%4===2?.2:0,oh:[2,6,10,14],ch:[[52,55,59,62],[48,52,55,59]],pad:false,st:[3,11],bs:{0:0,3:0,6:0,8:7,11:5,14:3},lp:14000,cr:0,pass:4},
+orbita:{bpm:150,sw:0,trap:1,k:[0,7,11],s:[8],h:()=>.08,roll:s=>s===15,ch:[[47,50,54,57],[43,47,50,54]],arp:1,pf:1800,lp:12000,cr:0,pass:4},
+brisa:{bpm:86,sw:.22,k:[0,8,10],s:[4,12],h:s=>s%2?0:.11,ch:[[50,53,57,60],[48,51,55,58]],bs:{0:0,8:-2,10:0},lp:2600,cr:1,pass:2},
+fest:{bpm:146,sw:0,trap:1,k:[0,3,10],s:[8],h:s=>s%2?.07:.13,roll:s=>s===6||s===14,ch:[[45,48,52,55],[41,45,48,52]],arp:2,pf:2200,lp:15000,cr:0,pass:4}};
+let ac,mst,lpM,an,nz,crk,crG,dat,scG,scF,aOn=false,beating=false,nxt=0,stp=0,tmr,kicks=[],TRK='base';
+function initA(){ac=new(window.AudioContext||window.webkitAudioContext)();mst=ac.createGain();mst.gain.value=0;lpM=ac.createBiquadFilter();lpM.type='lowpass';lpM.frequency.value=9000;
+  const cp=ac.createDynamicsCompressor();an=ac.createAnalyser();an.fftSize=128;an.smoothingTimeConstant=.6;mst.connect(lpM);lpM.connect(cp);cp.connect(an);an.connect(ac.destination);
+  nz=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const c=nz.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1;dat=new Uint8Array(an.frequencyBinCount);
+  crk=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate);const k=crk.getChannelData(0);for(let i=0;i<k.length;i++)k[i]=Math.random()<.0006?(Math.random()*2-1):(Math.random()*2-1)*.012;
+  const cs=ac.createBufferSource();cs.buffer=crk;cs.loop=true;const ch=ac.createBiquadFilter();ch.type='highpass';ch.frequency.value=900;crG=ac.createGain();crG.gain.value=0;cs.connect(ch);ch.connect(crG);crG.connect(cp);cs.start();
+  const s=ac.createBufferSource();s.buffer=nz;s.loop=true;scF=ac.createBiquadFilter();scF.type='bandpass';scF.Q.value=5;scG=ac.createGain();scG.gain.value=0;s.connect(scF);scF.connect(scG);scG.connect(cp);s.start()}
+function env(t,a,d,v,dst){const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0008,t+a+d);g.connect(dst||mst);return g}
+function osc(t,type,f,dst,dur){const o=ac.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);o.connect(dst);o.start(t);o.stop(t+dur);return o}
+function kickA(t){const o=osc(t,'sine',150,env(t,.004,.5,1),.6);o.frequency.exponentialRampToValueAtTime(42,t+.13);kicks.push(t)}
+function k808(t,f,len){const o=osc(t,'sine',f*4,env(t,.004,len,.95),len+.1);o.frequency.exponentialRampToValueAtTime(f,t+.05);kicks.push(t)}
+function noiseA(t,type,f,d,v){const s=ac.createBufferSource();s.buffer=nz;const b=ac.createBiquadFilter();b.type=type;b.frequency.value=f;s.connect(b);b.connect(env(t,.002,d,v));s.start(t,Math.random()*1.5);s.stop(t+d+.05)}
+function snareA(t,v){noiseA(t,'bandpass',1900,.2,v);osc(t,'triangle',200,env(t,.002,.1,v*.6),.15)}
+function clapA(t){for(let i=0;i<3;i++)noiseA(t+i*.011,'bandpass',1300,i<2?.03:.16,.45)}
+function tomA(t){const o=osc(t,'sine',140,env(t,.003,.22,.55),.3);o.frequency.exponentialRampToValueAtTime(82,t+.18)}
+function hatA(t,v,open){noiseA(t,'highpass',7500,open?.22:.04,v)}
+function padA(t,ch,L,pf){const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=pf||780;const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.045,t+.4);g.gain.setValueAtTime(.045,t+L-.3);g.gain.linearRampToValueAtTime(0,t+L);lp.connect(g);g.connect(mst);
+  ch.forEach(f=>[-7,7].forEach(dt=>{const o=osc(t,'sawtooth',f,lp,L+.05);o.detune.value=dt}))}
+function pluckA(t,f){osc(t,'triangle',f,env(t,.003,.28,.09),.35);osc(t,'sine',f*2,env(t,.002,.12,.04),.2)}
+function bassA(t,f,L){const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=420;lp.connect(env(t,.01,L,.32));osc(t,'sawtooth',f,lp,L+.1)}
+function stabA(t,ch){const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2400;lp.connect(env(t,.005,.18,.08));ch.forEach(f=>osc(t,'square',f,lp,.25))}
+function scratchA(t){const s=ac.createBufferSource();s.buffer=nz;const b=ac.createBiquadFilter();b.type='bandpass';b.Q.value=6;s.connect(b);b.connect(env(t,.01,.42,.55));
+  [700,3200,500,2600,900].forEach((f,i)=>b.frequency.linearRampToValueAtTime(f,t+i*.08+.02));s.start(t);s.stop(t+.5)}
+function thump(){const t=ac.currentTime;osc(t,'sine',60,env(t,.002,.3,.8),.35);noiseA(t,'lowpass',600,.08,.5);crG.gain.setTargetAtTime(TR[TRK].cr*.05+.012,t,.1)}
+function setTrack(k){if(k===TRK)return;TRK=k;$('#trk').textContent=aOn?'♪ '+TRN[k]:'';if(!ac||!aOn||!beating)return;const now=ac.currentTime;
+  scratchA(now);nxt=now+.36;stp=0;lpM.frequency.cancelScheduledValues(now);lpM.frequency.setValueAtTime(320,now);lpM.frequency.exponentialRampToValueAtTime(TR[k].lp,now+.6);crG.gain.setTargetAtTime(TR[k].cr*.05,now,.2)}
+function sched(){while(nxt<ac.currentTime+.15){const T=TR[TRK],SP=60/T.bpm/4,s=stp%16,bar=stp/16|0,t=nxt+(s%2?SP*T.sw:0),ch=T.ch[bar%T.ch.length],rt=ch[0];
+  if(T.k.includes(s))T.trap?k808(t,N2F(rt-24),SP*7):kickA(t);
+  if(T.s&&T.s.includes(s))snareA(t,T.sv||.55);
+  if(T.c&&T.c.includes(s))clapA(t);
+  if(T.p&&T.p.includes(s))tomA(t);
+  const hv=T.h(s,bar);if(hv)hatA(t,hv,T.oh&&T.oh.includes(s));
+  if(T.roll&&T.roll(s,bar))for(let r=1;r<3;r++)hatA(t+SP*r/3,.07);
+  if(s===0&&T.pad!==false)padA(t,ch.map(N2F),SP*16,T.pf);
+  if(T.arp&&s%T.arp===0)pluckA(t,N2F(ch[(s/T.arp|0)%ch.length]+24));
+  if(T.bs&&T.bs[s]!=null)bassA(t,N2F(rt-12+T.bs[s]),SP*2);
+  if(T.st&&T.st.includes(s))stabA(t,ch.map(n=>N2F(n+12)));
+  if(s===0&&bar%T.pass===T.pass-1)setTimeout(autoPass,Math.max(0,(t-ac.currentTime)*1000));
+  nxt+=SP;stp++}}
+function autoPass(){if(aOn&&phase==='live'&&!drag&&!blocked()&&performance.now()-lastI>7000){setIdx(idx+1);const h=$('#hint');h.textContent='O mic passa no beat. Gire pra assumir.';h.classList.remove('off')}}
+function beat(on){if(!ac)return;beating=on;clearInterval(tmr);if(on){TRK=SL[act]?.trk||TRK;lpM.frequency.value=TR[TRK].lp;crG.gain.setTargetAtTime(TR[TRK].cr*.05,ac.currentTime,.2);nxt=ac.currentTime+.06;stp=0;kicks=[];tmr=setInterval(sched,25);$('#trk').textContent='♪ '+TRN[TRK]}}
+async function startAudio(gateMode){try{if(!ac)initA();await ac.resume();aOn=true;mst.gain.cancelScheduledValues(ac.currentTime);mst.gain.setTargetAtTime(.75,ac.currentTime,.05);snd.setAttribute('aria-pressed','true');snd.setAttribute('aria-label','Desligar o som');
+  if(!gateMode&&phase==='live')beat(true)}catch(e){aOn=false}}
+const snd=$('#snd'),bars=$$('#snd i');
+snd.addEventListener('click',()=>{if(phase==='gate'){drop(true);return}
+  if(!aOn){startAudio(false);lastI=performance.now()-4000}
+  else{aOn=false;snd.setAttribute('aria-pressed','false');snd.setAttribute('aria-label','Ligar o som');$('#trk').textContent='';mst.gain.setTargetAtTime(0,ac.currentTime,.08);crG.gain.setTargetAtTime(0,ac.currentTime,.08);beat(false);setTimeout(()=>{if(!aOn)ac.suspend()},400)}});
+
+/* ---------- WebGL vinyl ---------- */
+const cv=$('#gl');let gl=null,U={},DPR=1;
+try{gl=cv.getContext('webgl',{antialias:false,alpha:false})}catch(e){}
+if(gl){
+  const FS=`precision mediump float;uniform vec2 RS,C;uniform float RR,ROT,T,A,P,N,TX,TY;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+void main(){vec2 f=gl_FragCoord.xy,d=f-C;float ro=length(d)/RR;d.x/=cos(TY);d.y/=cos(TX);float r=length(d)/RR,sa=atan(d.y,d.x),ph=-sa-ROT;
+vec3 col=mix(vec3(.018,0.,.03),vec3(.1,0.,.16),smoothstep(2.4,0.,ro));
+for(int i=1;i<5;i++){float fi=float(i),rr=1.+fi*.16+fi*fi*.02;float sa0=atan(f.y-C.y,f.x-C.x);float dash=step(.0,sin((sa0*(1.-mod(fi,2.)*2.)+ROT*.4/fi+T*.03*fi)*(14.+fi*6.)));col+=vec3(.5,0.,.85)*smoothstep(.0035,0.,abs(ro-rr))*dash*(.5-fi*.08);}
+col+=vec3(.62,0.,1.)*.03/(abs(r-1.)+.03)*.35*(1.+A*1.5);
+if(r<1.){float rp=r*RR,st=6.2832/N,kk=mod(floor(ph/st+.5),N);float art=step(5.5,kk)*step(kk,11.5),fe=step(11.5,kk)*step(kk,12.5);
+ float fq=mix(mix(.95,.42,art),1.7,fe);float g=sin(rp*fq+h(vec2(floor(rp*.12),3.+kk))*6.);float amp=.045+art*.07+fe*.035;
+ float tr=smoothstep(.006,0.,abs(fract(r*6.3)-.5)-.49);
+ vec3 dk=vec3(.03,0.,.05)+vec3(.55,0.,.9)*(g*.5+.5)*amp-tr*.02;
+ float sh=pow(max(0.,cos(sa-.85+TY*2.)),22.)+pow(max(0.,cos(sa+2.3-TX*2.)),22.);
+ dk+=vec3(.86,.62,1.)*sh*(.5+.5*g*(1.+art))*.24*smoothstep(.42,.62,r);
+ float q=mod(ph,st)-st*.5;dk+=vec3(.62,0.,1.)*smoothstep(1.2,0.,abs(q)*rp)*smoothstep(.5,.56,r)*.5;
+ float w=1.-smoothstep(0.,st*.5,abs(sa));dk+=vec3(.62,0.,1.)*w*.16*smoothstep(.45,1.,r)*(1.+A*2.5);
+ dk+=vec3(.62,0.,1.)*A*.35*smoothstep(.9,1.,sin(r*26.-T*9.))*smoothstep(.45,.6,r);
+ dk+=vec3(.7,.2,1.)*smoothstep(.01,0.,abs(r-.992));
+ col=mix(col,dk,smoothstep(1.,.994,r));}
+col+=vec3(0.,1.,.33)*smoothstep(.015,0.,abs(r-(1.-P)*2.2))*P*.7;
+col+=(h(f+fract(T*7.)*91.)-.5)*.055;
+gl_FragColor=vec4(col,1.);}`;
+  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS))gl=null;else{gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    const lc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(lc);gl.vertexAttribPointer(lc,2,gl.FLOAT,false,0,0);['RS','C','RR','ROT','T','A','P','N','TX','TY'].forEach(k=>U[k]=gl.getUniformLocation(pr,k))}}
+function size(){if(!gl)return;DPR=Math.min(devicePixelRatio||1,1.5)*(W<700?.7:.85);cv.width=W*DPR|0;cv.height=H*DPR|0;gl.viewport(0,0,cv.width,cv.height)}
+
+/* ---------- loop ---------- */
+let pulse=0,lvl=0,kick=0,cx=0,cy=0,vis=true;
+document.addEventListener('visibilitychange',()=>vis=!document.hidden);
+function frame(now){requestAnimationFrame(frame);if(!vis)return;const t=now/1000;
+  if(phase==='gate'||phase==='drop')rot-=RM?0:.0016;
+  else if(phase==='spin'){const e=(now-spinT)/1400;spinV=.004+.11*Math.min(1,e*e);rot-=spinV;if(e>=1||RM)land()}
+  else if(!drag){const tg=-idx*STEP;if(RM){rot=tg;vel=0}else{vel+=(tg-rot)*.07;vel*=.74;rot+=vel}}
+  const dk=drag&&drag.disk;
+  tx+=((dk?-(py-C.y)/R*.22:0)-tx)*.12;ty+=((dk?(px-C.x)/R*.22:0)-ty)*.12;Z+=((dk&&PT?1.14:1)-Z)*.12;
+  const persp=`perspective(${R*4}px) rotateX(${tx}rad) rotateY(${ty}rad)`;
+  disk.style.transform=`${persp} rotate(${rot}rad)`;lab.style.transform=`${persp} scale(${1+kick*.035})`;rig.style.transform=Math.abs(Z-1)>.001?`scale(${Z})`:'';
+  for(let i=0;i<N;i++){const a=i*STEP+rot,f=Math.cos(a)<0;if(flip[i]!==f)placeLabel(i,f);const d=Math.abs(Math.atan2(Math.sin(a),Math.cos(a)));LB[i].style.opacity=phase==='live'&&i===act?1:Math.max(.22,1-d/2.4).toFixed(2)}
+  if(aOn&&an){an.getByteFrequencyData(dat);let s=0;for(let i=1;i<8;i++)s+=dat[i];lvl+=(s/1785-lvl)*.3;bars.forEach((b,i)=>b.style.height=4+dat[2+i*5]/255*18+'px');
+    while(kicks.length&&ac.currentTime>=kicks[0]){kicks.shift();kick=1}
+    const sv=Math.abs(phase==='live'?vel:0);scG.gain.setTargetAtTime(Math.min(.7,sv*9),ac.currentTime,.02);scF.frequency.setTargetAtTime(Math.min(5000,300+sv*26000),ac.currentTime,.02)}
+  else{lvl*=.92;bars.forEach((b,i)=>b.style.height=4+Math.sin(t*2+i)*1.5+'px')}
+  kick*=.86;pulse*=.96;
+  mic.style.transform=`scaleX(${1+kick*.04})`;$('svg',mic).style.transform=`scale(${1+kick*.5}) rotate(${rot*-.5}rad)`;
+  if(FINE){cx+=(px-cx)*.22;cy+=(py-cy)*.22;cu.style.transform=`translate(${cx}px,${cy}px)`}
+  if(tsp.length&&!RM){const rs=tsp.map(s=>s.getBoundingClientRect());tsp.forEach((s,i)=>{const r=rs[i];let f;
+      if(FINE&&px>-1e3){f=Math.max(0,1-Math.hypot(px-(r.left+r.width/2),py-(r.top+r.height/2))/(W*.22))}else f=.5+.5*Math.sin(t*1.8-i*.7);
+      f=Math.min(1,f+lvl*.5+kick*.25);
+      const w=+s.dataset.w+(62+f*40-s.dataset.w)*.14;s.dataset.w=w;s.style.fontVariationSettings=`"wdth" ${w.toFixed(1)},"wght" ${(760+f*140)|0}`;
+      s.style.transform=kick>.05?`translateY(${(-kick*(i%2?10:5)).toFixed(1)}px)`:''})}
+  if(labArt){const hov=Math.hypot(px-C.x,py-C.y)<R*.4&&phase==='live';rev+=((hov?1:Math.min(.75,lvl*1.1+kick*.35))-rev)*(hov?.06:.15);wipe=Math.min(1,wipe+(RM?1:.035));drawLab()}
+  if(gl){gl.uniform2f(U.RS,cv.width,cv.height);gl.uniform2f(U.C,C.x*DPR,(H-C.y)*DPR);gl.uniform1f(U.RR,R*Z*DPR);gl.uniform1f(U.ROT,rot);gl.uniform1f(U.T,RM?8:t);gl.uniform1f(U.A,Math.min(1,lvl+kick*.4));gl.uniform1f(U.P,pulse);gl.uniform1f(U.N,N);gl.uniform1f(U.TX,tx);gl.uniform1f(U.TY,ty);gl.drawArrays(gl.TRIANGLES,0,3)}}
+
+/* ---------- boot ---------- */
+addEventListener('resize',layout);layout();
+const h0=byId(decodeURIComponent(location.hash.slice(1)));idx=h0<0?0:h0;
+setArm(false);labSwap(SL[idx]);gate();
+addEventListener('hashchange',()=>{const i=byId(location.hash.slice(1));if(i>=0&&i!==act&&phase==='live')go(i)});
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
